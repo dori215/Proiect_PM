@@ -31,7 +31,7 @@ TAB_SEG   DB 3FH,06H,5BH,4FH  ; 0 1 2 3
           DB 39H,5EH,79H,71H  ; C d E F
 
 ; Tastele, rand cu rand (3 x 4)
-TAB_TASTE DB '123456789*0#'
+TAB_TASTE DB '123456789*0#'f
 
 ; Coloana activa pe 0 (PC7 ramane 1)
 TAB_COL   DB 0E0H   ; coloana 0 (PC4)
@@ -175,32 +175,41 @@ RXS_GATA:
     RET                ; revenire
 RX_SERIAL ENDP
 
+
 ; Cerinta 3: Emisie caracter paralel
 ; Intrari: AL = caracterul
-; Iesiri: niciuna
+; Iesiri: CF = 0 trimis, CF = 1 timeout
 ; Registre modificate: flaguri
 TX_PARALEL PROC
     PUSH AX            ; salvare AX
+    PUSH CX            ; salvare CX
     PUSH DX            ; salvare DX
     MOV AH, AL         ; pastrare caracter
     MOV DX, P8255_PB   ; port B
+    MOV CX, 0FFFFH     ; limita de asteptare
 TXP_ASTEPT:
     IN  AL, DX         ; citire port B
     TEST AL, 01H       ; BUSY (PB0) = 1 ?
-    JNZ TXP_ASTEPT     ; da: asteapta
+    JZ  TXP_LIBER      ; nu: se poate trimite
+    LOOP TXP_ASTEPT    ; da: mai asteapta
+    STC                ; CF=1: timeout
+    JMP SHORT TXP_GATA
 
+TXP_LIBER:
     MOV AL, AH         ; caracterul
     MOV DX, P8255_PA   ; port A
     OUT DX, AL         ; punere date
-
     MOV DX, P8255_CTRL ; port comanda
     MOV AL, 0EH        ; PC7 = 0
     OUT DX, AL         ; STROBE# activ
     JMP SHORT $+2      ; mica pauza
     MOV AL, 0FH        ; PC7 = 1
     OUT DX, AL         ; STROBE# inactiv
+    CLC                ; CF=0: trimis
 
-    POP DX             ; refacere DX
+TXP_GATA:
+    POP DX             ; refacere DX (nu schimba CF)
+    POP CX             ; refacere CX
     POP AX             ; refacere AX
     RET                ; revenire
 TX_PARALEL ENDP
