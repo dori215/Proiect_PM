@@ -58,7 +58,7 @@ AFIS_HEXA      afișare hexa              AL = cifra,         -
 
 ## Fișiere și asamblare
 
-Codul se află în `PM.ASM`, schema în `Schema.pdf`, iar documentația completă în `dosar_electronic.pdf`. Codul se poate asambla cu TASM:
+Codul se află în `Cod/PM.ASM`, schema în `Scheme/Schema.pdf`, iar documentația completă în `Documentatie/dosar_electronic.pdf`. Codul se poate asambla cu TASM, din folderul `Cod`:
 
 ```
 tasm PM.ASM
