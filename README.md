@@ -1,4 +1,3 @@
-````markdown
 # Microsistem cu microprocesorul 8086
 
 Proiect la Proiectarea cu Microprocesoare, Universitatea Politehnica Timișoara, Facultatea de Automatică și Calculatoare, grupa C 3.2, 2026-2027.
@@ -40,7 +39,6 @@ La pornire, programul inițializează 8251A (8 biți, fără paritate, 1 bit de 
 
 Restul funcționalității este împărțită în subrutine: emisie și recepție serială (`TX_SERIAL`, `RX_SERIAL`), emisie paralelă cu timeout (`TX_PARALEL`), scanarea tastaturii cu anti-vibrații (`SCAN_TASTE`), comanda unui LED (`SET_LED`) și afișarea unei cifre hexa pe un rang (`AFIS_HEXA`).
 
-````markdown
 ### Rutine
 
 ```
@@ -69,7 +67,6 @@ tasm PM.ASM
 ## Limitări
 
 Lipsește codul de pornire din EPROM (saltul de la `FFFF0H` și inițializarea stivei), iar pentru LCD nu există încă o rutină. 
-```markdown
+
 Proiectul este unul teoretic (schemă și cod): nu a fost realizat fizic și nu este pregătit pentru încărcare pe o plăcuță.
-```
-````
+
