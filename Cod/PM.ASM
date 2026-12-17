@@ -31,7 +31,7 @@ TAB_SEG   DB 3FH,06H,5BH,4FH  ; 0 1 2 3
           DB 39H,5EH,79H,71H  ; C d E F
 
 ; Tastele, rand cu rand (3 x 4)
-TAB_TASTE DB '123456789*0#'f
+TAB_TASTE DB '123456789*0#'
 
 ; Coloana activa pe 0 (PC7 ramane 1)
 TAB_COL   DB 0E0H   ; coloana 0 (PC4)
